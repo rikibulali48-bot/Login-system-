@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF HACK PANEL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+}
+
+/* Matrix Background */
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* Login Box */
+
+.login-box{
+
+    width:360px;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(0,0,0,0.65);
+    border:1px solid rgba(0,255,0,0.3);
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 40px rgba(0,255,0,0.3);
+    text-align:center;
+
+}
+
+.logo{
+
+    color:#00ff00;
+    font-size:38px;
+    font-weight:700;
+    margin-bottom:25px;
+    text-shadow:0 0 15px #00ff00;
+
+}
+
+.input-box{
+
+    margin-bottom:18px;
+
+}
+
+.input-box input{
+
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    color:#00ff00;
+    font-size:15px;
+    border:1px solid rgba(0,255,0,0.3);
+
+}
+
+.input-box input::placeholder{
+
+    color:#00ff99;
+
+}
+
+/* Login Button */
+
+.login-btn{
+
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(45deg,#00ff00,#006600);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:5px;
+
+}
+
+.login-btn:hover{
+
+    transform:scale(1.03);
+    box-shadow:0 0 20px #00ff00;
+
+}
+
+/* Telegram Button */
+
+.telegram-btn{
+
+    display:block;
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    text-decoration:none;
+    border-radius:15px;
+    background:linear-gradient(45deg,#0088cc,#00c6ff);
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    transition:0.3s;
+
+}
+
+.telegram-btn:hover{
+
+    transform:scale(1.03);
+    box-shadow:0 0 20px #00c6ff;
+
+}
+
+/* YouTube Button */
+
+.youtube-btn{
+
+    display:block;
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    text-decoration:none;
+    border-radius:15px;
+    background:linear-gradient(45deg,#ff0000,#ff4d4d);
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    transition:0.3s;
+
+}
+
+.youtube-btn:hover{
+
+    transform:scale(1.03);
+    box-shadow:0 0 20px red;
+
+}
+
+/* Status */
+
+.status{
+
+    margin-top:15px;
+    color:#00ff00;
+    font-size:15px;
+
+}
+
+/* Footer */
+
+.footer{
+
+    margin-top:25px;
+    color:#00ff99;
+    font-size:13px;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Matrix Canvas -->
+
+<canvas id="matrix"></canvas>
+
+<!-- Login Box -->
+
+<div class="login-box">
+
+    <div class="logo">FF HACK PANEL</div>
+
+    <div class="input-box">
+        <input type="text" id="username" placeholder="Enter Username">
+    </div>
+
+    <div class="input-box">
+        <input type="password" id="password" placeholder="Enter Password">
+    </div>
+
+    <button class="login-btn" onclick="login()">
+        LOGIN
+    </button>
+
+    <a href="https://t.me/sunuffvip" target="_blank" class="telegram-btn">
+        JOIN TELEGRAM
+    </a>
+
+    <a href="https://youtube.com/" target="_blank" class="youtube-btn">
+        SUBSCRIBE YOUTUBE
+    </a>
+
+    <div class="status" id="status"></div>
+
+    <div class="footer">
+        Professional FF Injector Login System
+    </div>
+
+</div>
+
+<script>
+
+/* LOGIN SYSTEM */
+
+const USERNAME = "12345";
+const PASSWORD = "12345";
+
+function login(){
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const status = document.getElementById("status");
+
+    if(username === "" || password === ""){
+
+        status.innerHTML = "Please Fill All Fields";
+        return;
+
+    }
+
+    if(username === USERNAME && password === PASSWORD){
+
+        status.innerHTML = "Login Successful";
+
+        setTimeout(()=>{
+
+            window.location.href = "home.html";
+
+        },1500);
+
+    }else{
+
+        status.innerHTML = "Invalid Username or Password";
+
+    }
+
+}
+
+/* MATRIX ANIMATION */
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%^&*";
+const matrix = letters.split("");
+
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for(let x = 0; x < columns; x++){
+
+    drops[x] = 1;
+
+}
+
+function draw(){
+
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#00ff00";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i = 0; i < drops.length; i++){
+
+        const text = matrix[Math.floor(Math.random()*matrix.length)];
+
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975){
+
+            drops[i] = 0;
+
+        }
+
+        drops[i]++;
+
+    }
+
+}
+
+setInterval(draw,35);
+
+</script>
+
+</body>
+</html>
